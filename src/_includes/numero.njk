@@ -1,0 +1,7 @@
+---
+layout: base.njk
+---
+{%- set n = collections.numeros | trouver(page.url) -%}
+{%- set d = n.data -%}
+{%- set corps = content -%}
+{% include "contenu-numero.njk" %}

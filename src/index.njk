@@ -1,0 +1,13 @@
+---
+layout: base.njk
+eleventyComputed:
+  periode: "{{ collections.numeros[0].data.periode }}"
+---
+{%- set n = collections.numeros[0] -%}
+{%- if n -%}
+{%- set d = n.data -%}
+{%- set corps = n.content -%}
+{% include "contenu-numero.njk" %}
+{%- else -%}
+<p>Le premier numéro arrive bientôt.</p>
+{%- endif %}

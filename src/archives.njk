@@ -1,0 +1,13 @@
+---
+layout: base.njk
+permalink: /numeros/
+titrePage: Tous les numéros
+---
+<div class="carte blanche">
+  <h1 class="t grand">Tous les numéros</h1>
+  <ul class="archives">
+  {% for n in collections.numeros %}
+    <li><a href="{{ n.url }}">Numéro {{ n.data.numero }} – {{ n.data.periode }}</a>&nbsp;: {{ n.data.une.titre }}</li>
+  {% endfor %}
+  </ul>
+</div>

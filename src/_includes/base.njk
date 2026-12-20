@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if titrePage %}{{ titrePage }} – {% endif %}{{ site.titre }}</title>
+<meta name="description" content="{{ site.accroche }}">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="page">
+<header class="entete">
+  <div class="pastilles">
+    <span class="tag bleu">{{ site.lieu }}</span>
+    {% if periode %}<span class="tag jaune">{{ periode }}</span>{% endif %}
+  </div>
+  <p class="titre-site"><a href="/">
+    <span class="m1">La</span> <span class="m2">Gazette</span> <span class="m3">de la</span> <span class="m4">cantine</span>
+  </a></p>
+  <svg class="vague" width="320" height="22" viewBox="0 0 320 22" aria-hidden="true"><path d="M4 12 Q 24 0 44 12 T 84 12 T 124 12 T 164 12 T 204 12 T 244 12 T 284 12 T 316 12"/></svg>
+  <p class="accroche">{{ site.accroche }}</p>
+</header>
+<main id="contenu">
+{{ content | safe }}
+</main>
+<footer class="pied">
+  <span>Une question sur les repas&nbsp;? {{ site.contact }}</span>
+  <a href="/numeros/">Tous les numéros</a>
+</footer>
+</div>
+</body>
+</html>

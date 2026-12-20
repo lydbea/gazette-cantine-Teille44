@@ -1,0 +1,99 @@
+# Espace d'administration de la gazette (Sveltia CMS)
+backend:
+  name: github
+  repo: A_REMPLACER/gazette-cantine   # compte GitHub / nom du dépôt
+  branch: main
+
+media_folder: src/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: numeros
+    label: Numéros
+    label_singular: Numéro
+    folder: src/numeros
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}"
+    summary: "N° {{numero}} – {{periode}}"
+    sortable_fields: [date, numero]
+    fields:
+      - { name: numero, label: Numéro, widget: number, value_type: int }
+      - { name: date, label: Date de parution, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: periode, label: Période, widget: string, hint: "Exemple : Semaine du 4 au 8 janvier 2027" }
+
+      - name: une
+        label: À la une (vie de la cantine)
+        widget: object
+        fields:
+          - { name: titre, label: Titre, widget: string }
+          - { name: photo, label: Photo, widget: image, required: false, hint: "Pas de visage d’enfant sans autorisation écrite des parents." }
+          - { name: photo_alt, label: Description de la photo (pour les personnes malvoyantes), widget: string, required: false }
+      - { name: body, label: Texte de la une, widget: markdown }
+
+      - name: menus
+        label: Menus de la semaine
+        widget: list
+        collapsed: false
+        summary: "{{jour}}"
+        fields:
+          - { name: jour, label: Jour, widget: select, options: [Lundi, Mardi, Mercredi, Jeudi, Vendredi] }
+          - { name: plats, label: Plats, widget: string }
+          - { name: local, label: Produit local, widget: boolean, default: false }
+
+      - name: short
+        label: Le short de la semaine
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: lien, label: Lien de la vidéo YouTube ou PeerTube, widget: string, required: false }
+          - { name: legende, label: Légende, widget: string, required: false }
+
+      - name: portrait
+        label: Portrait
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: titre, label: Titre, widget: string, required: false }
+          - { name: photo, label: Photo, widget: image, required: false }
+          - { name: photo_alt, label: Description de la photo, widget: string, required: false }
+          - name: questions
+            label: Questions
+            widget: list
+            required: false
+            summary: "{{question}}"
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: reponse, label: Réponse, widget: text }
+          - { name: citation, label: Citation (sans guillemets), widget: string, required: false }
+
+      - name: recette
+        label: La recette
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: titre, label: Titre, widget: string, required: false }
+          - { name: photo, label: Photo, widget: image, required: false }
+          - { name: photo_alt, label: Description de la photo, widget: string, required: false }
+          - { name: ingredients, label: Ingrédients, widget: list, required: false, field: { name: ingredient, label: Ingrédient, widget: string } }
+          - { name: etapes, label: Étapes, widget: list, required: false, field: { name: etape, label: Étape, widget: text } }
+
+      - name: devinette
+        label: La devinette
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: question, label: Question, widget: text, required: false }
+          - { name: reponse, label: Réponse, widget: string, required: false }
+
+      - name: sondage
+        label: Le sondage
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - { name: question, label: Question, widget: string, required: false }
+          - { name: lien, label: Lien du formulaire (Framaforms, Google Forms…), widget: string, required: false }

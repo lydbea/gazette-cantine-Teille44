@@ -1,0 +1,101 @@
+<p class="numero-info">Numéro {{ d.numero }} – {{ d.date | dateFr }}</p>
+
+<section class="rangee">
+  <article class="carte blanche large">
+    <p class="tag rose">Vie de la cantine</p>
+    <h1 class="t grand">{{ d.une.titre }}</h1>
+    {% if d.une.photo %}<img class="photo" src="{{ d.une.photo }}" alt="{{ d.une.photo_alt }}">{% endif %}
+    <div class="texte">{{ corps | safe }}</div>
+  </article>
+
+  {% if d.menus and d.menus.length %}
+  <aside class="menus">
+    <h2 class="t moyen">Au menu cette semaine</h2>
+    {% set fonds = ["jaune", "vert", "bleu", "rose", "jaune"] %}
+    {% for m in d.menus %}
+    <div class="jour {{ fonds[loop.index0] }} {{ 'penche-g' if loop.index0 % 2 == 0 else 'penche-d' }}">
+      <span class="initiale" aria-hidden="true">{{ m.jour | first }}</span>
+      <div>
+        <p class="nom-jour">{{ m.jour }}{% if m.local %} <span class="local">Produit local</span>{% endif %}</p>
+        <p class="plats">{{ m.plats }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </aside>
+  {% endif %}
+</section>
+
+{% if d.short.lien or d.portrait.titre %}
+<section class="rangee">
+  {% if d.short.lien %}
+  {% set lecteur = d.short.lien | lecteurVideo %}
+  <div class="carte bleu centre">
+    <p class="tag blanc">Le short de la semaine</p>
+    <div class="telephone">
+      {% if lecteur %}
+      <iframe src="{{ lecteur }}" title="Vidéo : {{ d.short.legende }}" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      {% else %}
+      <a class="lien-video" href="{{ d.short.lien }}">Voir la vidéo</a>
+      {% endif %}
+    </div>
+    {% if d.short.legende %}<p>{{ d.short.legende }}</p>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if d.portrait.titre %}
+  <div class="carte vert large">
+    <p class="tag blanc">Portrait</p>
+    <h2 class="t moyen">{{ d.portrait.titre }}</h2>
+    <div class="portrait">
+      {% if d.portrait.photo %}
+      <figure class="polaroid"><span class="scotch" aria-hidden="true"></span><img src="{{ d.portrait.photo }}" alt="{{ d.portrait.photo_alt }}"></figure>
+      {% endif %}
+      <div class="questions">
+        {% for q in d.portrait.questions %}
+        <p><strong>{{ q.question }}</strong><br>{{ q.reponse }}</p>
+        {% endfor %}
+        {% if d.portrait.citation %}<blockquote class="bulle">«&nbsp;{{ d.portrait.citation }}&nbsp;»</blockquote>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="rangee">
+  {% if d.recette.titre %}
+  <div class="carte blanche large">
+    <p class="tag rose">La recette à refaire à la maison</p>
+    <h2 class="t moyen">{{ d.recette.titre }}</h2>
+    {% if d.recette.photo %}<img class="photo" src="{{ d.recette.photo }}" alt="{{ d.recette.photo_alt }}">{% endif %}
+    <div class="recette">
+      <div>
+        <p class="gras">Il vous faut&nbsp;:</p>
+        <ul>{% for i in d.recette.ingredients %}<li>{{ i }}</li>{% endfor %}</ul>
+      </div>
+      <ol>{% for e in d.recette.etapes %}<li>{{ e }}</li>{% endfor %}</ol>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="colonne">
+    {% if d.devinette.question %}
+    <div class="carte jaune pointilles penche-d">
+      <p class="tag blanc">La devinette</p>
+      <p class="t petit">{{ d.devinette.question }}</p>
+      <details>
+        <summary class="bouton">Voir la réponse</summary>
+        <p class="t reponse">{{ d.devinette.reponse }}</p>
+      </details>
+    </div>
+    {% endif %}
+
+    {% if d.sondage.question %}
+    <div class="carte rose">
+      <p class="tag blanc">Le sondage</p>
+      <p class="t petit">{{ d.sondage.question }}</p>
+      {% if d.sondage.lien %}<a class="bouton" href="{{ d.sondage.lien }}">Je donne mon avis</a>{% endif %}
+    </div>
+    {% endif %}
+  </div>
+</section>
