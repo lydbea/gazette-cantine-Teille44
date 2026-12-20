@@ -1,7 +1,7 @@
 # Espace d'administration de la gazette (Sveltia CMS)
 backend:
   name: github
-  repo: A_REMPLACER/gazette-cantine   # compte GitHub / nom du dépôt
+  repo: lydbea/gazette-cantine-Teille44
   branch: main
 
 media_folder: src/images/uploads
